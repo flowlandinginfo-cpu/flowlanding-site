@@ -1,13 +1,43 @@
-/* Marketing tracking disabled. No Meta Pixel installed. Fresh consent needed before future activation. */
-(()=>{const CONFIG=Object.freeze({mode:'disabled',pixelId:null});const key='flowlanding-cookie-preference-no-pixel-v1';let decision=null;let sent=new Set;const events=[];let live=false,script=null,initialized=false;
-try{decision=localStorage.getItem(key)}catch{}if(!['accept','reject'].includes(decision))decision=null;
-const page=document.body.dataset.page;const root=document.body.dataset.root||'';
-const panel=document.createElement('aside');panel.id='cookie-consent';panel.setAttribute('role','region');panel.setAttribute('aria-label','ตั้งค่าคุกกี้การตลาด');panel.innerHTML='<strong>ตั้งค่าความเป็นส่วนตัว</strong><p>ขณะนี้เว็บไซต์ยังไม่ได้เปิดใช้งาน Meta Pixel และไม่ส่งข้อมูลการตลาด คุณเลือกหรือเปลี่ยนการตั้งค่าได้โดยไม่กระทบการใช้งาน หากเปิดใช้เครื่องมือการตลาดในอนาคต เราจะขอความยินยอมใหม่ <a href="'+root+'privacy-policy/index.html">อ่านรายละเอียด</a></p><div class="consent-actions"><button type="button" data-consent="accept">ยอมรับ</button><button type="button" data-consent="reject">ปฏิเสธ</button></div>';document.body.append(panel);panel.hidden=decision!==null;
-function startLive(){if(CONFIG.mode!=='live'||!/^\d{8,20}$/.test(CONFIG.pixelId||'')||location.protocol!=='https:'||decision!=='accept'||live)return;live=true;if(initialized&&window.fbq){window.fbq('consent','grant');return;}let n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];script=document.createElement('script');script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(script);n('consent','grant');n('init',CONFIG.pixelId);initialized=true;}
-function event(name){if(CONFIG.mode!=='live'||decision!=='accept'||sent.has(name))return;sent.add(name);events.push(name);if(live&&window.fbq)window.fbq('track',name);}
-function identify(){startLive();event('PageView');if(['ai','property','content','web','work','kai','biz','propertycase','webcase','dashboard','store'].includes(page))event('ViewContent');}
-function choose(value){decision=value;try{localStorage.setItem(key,value)}catch{}if(value==='reject'){if(live&&window.fbq)window.fbq('consent','revoke');live=false;}else identify();panel.hidden=true;}
-panel.addEventListener('click',e=>{const b=e.target.closest('[data-consent]');if(b)choose(b.dataset.consent)});document.addEventListener('click',e=>{if(e.target.closest('[data-cookie-settings]')){panel.hidden=false;panel.querySelector('button').focus();}const a=e.target.closest('a[href]');if(a&&(a.hasAttribute('data-contact')||a.href.startsWith('mailto:')||a.href.startsWith('tel:')))event('Contact');});
-if(decision==='accept')identify();
-Object.defineProperty(window,'flowConsentPreview',{value:()=>({mode:CONFIG.mode,pixelConfigured:!!CONFIG.pixelId,decision,events:[...events],live}),configurable:false});
+/* FlowLanding — opt-in marketing measurement only. No CAPI, no automatic advanced matching. */
+(()=>{"use strict";
+const PIXEL="1180381041569838",key="flowlanding-marketing-consent-v2";
+const page=document.body.dataset.page||"",root=document.body.dataset.root||"";
+const routes=new Set(["home","ai","property","content","web","store","work","insights","about","contact","kai","biz","propertycase","webcase","dashboard"]);
+const contentPages=new Set(["ai","property","content","web","work","kai","biz","propertycase","webcase","dashboard","store"]);
+let decision=null,live=false,initialized=false,stored=false;
+const sent=new Set(),events=[];
+try{decision=localStorage.getItem(key)}catch{}
+if(!["accept","reject"].includes(decision))decision=null;
+const panel=document.createElement("aside");panel.id="cookie-consent";panel.setAttribute("role","region");panel.setAttribute("aria-label","ตั้งค่าคุกกี้การตลาด");
+panel.innerHTML='<strong>คุกกี้การตลาด</strong><p>เมื่อยินยอม เราจะใช้ Meta Pixel ส่งข้อมูลการเข้าชมและการกดติดต่อให้ Meta เพื่อวัดผลและแสดงโฆษณาที่เกี่ยวข้อง <a href="'+root+'marketing-privacy/index.html">รายละเอียด</a></p><div class="consent-actions"><button type="button" data-consent="accept">Accept / ยอมรับ</button><button type="button" data-consent="reject">Reject / ปฏิเสธ</button></div>';
+document.body.append(panel);panel.hidden=decision!==null;
+// Never initialize on unknown/parameterized URLs, non-production hosts, or a conflicting existing pixel.
+function safePage(){return location.protocol==="https:"&&["flowlanding.co","www.flowlanding.co"].includes(location.hostname)&&routes.has(page)&&!location.search&&!location.hash&&(!document.referrer||!/[?#]/.test(document.referrer));}
+function start(){
+ if(decision!=="accept"||!safePage()||initialized||window.fbq||window._fbq)return;
+ const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+ window._fbq=n;n.push=n;n.loaded=true;n.version="2.0";n.queue=[];
+ n("consent","grant");n("set","autoConfig",false,PIXEL);n("init",PIXEL);
+ const s=document.createElement("script");s.async=true;s.src="https://connect.facebook.net/en_US/fbevents.js";s.referrerPolicy="no-referrer";
+ document.head.append(s);initialized=true;live=true;
+}
+function event(name){if(decision!=="accept"||!live||!safePage()||sent.has(name))return;sent.add(name);events.push(name);window.fbq("trackSingle",PIXEL,name);}
+function identify(){start();event("PageView");if(contentPages.has(page))event("ViewContent");}
+function eraseCookies(){for(const cookie of ["_fbp","_fbc"]){for(const domain of ["",".flowlanding.co",location.hostname]){document.cookie=cookie+"=; Max-Age=0; Path=/; SameSite=Lax; Secure"+(domain?"; Domain="+domain:"");}}}
+function choose(value){
+ if(!["accept","reject"].includes(value))return;
+ decision=value;stored=false;
+ try{localStorage.setItem(key,value);stored=localStorage.getItem(key)===value}catch{}
+ panel.hidden=true;
+ if(value==="reject"){if(live&&window.fbq){window.fbq("consent","revoke");live=false;eraseCookies();if(stored)location.reload();}else eraseCookies();}
+ else identify();
+}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-consent]");if(b)choose(b.dataset.consent);});
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-cookie-settings]")){panel.hidden=false;panel.querySelector("button").focus();}
+ const a=e.target.closest("a[href]");if(a&&(a.hasAttribute("data-contact")||a.href.startsWith("mailto:")||a.href.startsWith("tel:")))event("Contact");
+});
+window.addEventListener("storage",e=>{if(e.key===key&&e.newValue!=="accept"&&live){decision="reject";window.fbq("consent","revoke");live=false;eraseCookies();location.reload();}});
+if(decision==="accept")identify();
+Object.defineProperty(window,"flowConsentPreview",{value:()=>({mode:"opt-in",pixelConfigured:true,decision,events:[...events],live}),configurable:false});
 })();
