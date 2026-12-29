@@ -1,0 +1,117 @@
+/* Integration only: approved page artwork/copy remain in per-page source. */
+header nav a,header nav summary{font:inherit;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+header nav a.current,header nav details[data-current] summary{color:#f1bfa0;border-bottom:1px solid #edb99d;padding-bottom:7px}
+header nav a:hover,header nav summary:hover{color:#f5cba9}
+header .brand-link{display:inline-flex;flex-shrink:0;color:inherit}
+header .brand-link .logo{display:block}
+header a.navcontact{text-decoration:none;color:inherit}
+.service-menu{position:relative;display:inline-block}
+.service-menu summary{list-style:none;outline-offset:4px}.service-menu summary::-webkit-details-marker{display:none}
+.service-pop{position:absolute;z-index:90;top:calc(100% + 12px);left:-14px;min-width:224px;background:#33242feF;border:1px solid #d9a9b86b;border-radius:16px;padding:10px;box-shadow:0 15px 45px #160b1c80;backdrop-filter:blur(15px);display:grid;gap:3px}
+.service-pop a{display:block;padding:10px 14px;border-radius:8px}
+.service-pop a:hover{background:#f4d9dc22}
+header{position:relative;z-index:20}
+.cta{cursor:pointer;text-decoration:none}.cta:focus-visible,nav a:focus-visible,button:focus-visible,.card-route:focus-visible{outline:2px solid #f2a623;outline-offset:4px}
+.card-route{display:inline-flex;color:#7b3238;font-size:12px;font-weight:600;margin:5px 0 9px;text-decoration:none}
+.site-footer{height:auto!important;min-height:176px;padding:32px 5.3%!important;display:flex!important;justify-content:space-between;align-items:center;gap:36px;flex-wrap:wrap;background:linear-gradient(115deg,#291c2a,#201620 60%,#34232e)!important;color:#f6e8e4!important;letter-spacing:0!important;border-top:1px solid #e4b2b84d}
+.site-footer>img{width:180px!important;max-width:100%;height:auto}
+.site-contact h2{font:600 19px/1.4 'Sukhumvit Set','Thonburi',Arial,sans-serif!important;color:#ffe1cf!important;margin:0 0 12px!important;letter-spacing:0!important}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 27px}
+.site-footer a,.site-footer button{font:500 14px/1.4 'Sukhumvit Set','Thonburi',Arial,sans-serif;color:#fff7f6;text-decoration:none;overflow-wrap:anywhere;letter-spacing:0}
+.site-footer a:hover{color:#ffc9a6;text-decoration:underline}
+.footer-controls{display:grid;gap:9px;text-align:right}
+.footer-controls span{font-size:10px;color:#d5b8be}
+.footer-controls button{border:0;background:none;padding:0;text-align:right;cursor:pointer}
+.approved-ribbon-loop{position:absolute!important;top:0!important;left:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:94% center;max-width:none!important;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.approved-ribbon-loop.is-playing{opacity:1}
+.hero.home-hero:has(.approved-ribbon-loop.is-playing) .sparks{display:block;z-index:4}
+.sparks i{animation:spark-shine 2.7s ease-in-out infinite alternate}
+.sparks i:nth-child(2n){animation-delay:-1.8s}
+@keyframes spark-shine{from{opacity:.25;transform:translateY(4px) rotate(45deg) scale(.65)}to{opacity:.98;transform:translateY(-7px) rotate(45deg) scale(1.12)}}
+.hero .hero-art:not(:has(.locked-frame)),.hero .glass-board:not(.animatedpair .glass-board){animation:subtle-art 5s ease-in-out infinite alternate}
+@keyframes subtle-art{from{translate:0 -2px}to{translate:0 4px}}
+.click-glint{position:fixed;pointer-events:none;z-index:9998;border:1px solid rgba(250,215,192,.85);background:radial-gradient(circle,#fff9ed56,transparent 65%);box-shadow:0 0 16px #ffc694aa;border-radius:50%;width:36px;height:36px;transform:translate(-50%,-50%);animation:glint .5s ease-out forwards}
+@keyframes glint{to{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+#cookie-consent{position:fixed;bottom:18px;right:18px;max-width:425px;width:calc(100% - 36px);padding:15px 17px;z-index:9999;background:#2a1b28f5;color:#fff6f4;backdrop-filter:blur(12px);border:1px solid #f3c9c17a;border-radius:15px;box-shadow:0 14px 50px #1c0e1d90;font:500 13px/1.5 'Sukhumvit Set','Thonburi',Arial,sans-serif}
+#cookie-consent[hidden]{display:none!important}
+#cookie-consent a{color:#ffd4ad;text-decoration:underline}
+#cookie-consent strong{font-size:15px;display:block;margin-bottom:4px}
+#cookie-consent p{margin:0 0 11px;font:inherit}
+.consent-actions{display:flex;gap:8px}
+.consent-actions button{flex:1;padding:9px;border:1px solid #ebcfce;border-radius:8px;color:#372431;background:#f8e4e0;font:600 13px/1.3 'Sukhumvit Set',Arial,sans-serif;cursor:pointer}
+.consent-actions button:hover{background:#fff7ed}
+@media(max-width:900px){header nav{flex-wrap:wrap;gap:12px;margin-left:0}.service-pop{left:0}.site-footer{gap:20px}.site-footer>img{width:150px!important}.footer-controls{text-align:left}.footer-controls button{text-align:left}}
+@media(max-width:480px){.contact-grid{grid-template-columns:1fr;gap:8px}.site-footer{padding:24px!important}.site-contact h2{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.approved-ribbon-loop{display:none!important}*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.click-glint{display:none}}
+header a.navcontact{color:#ffe8e3!important}
+body:is([data-page="contact"],[data-page="propertycase"]) main{width:100%;max-width:1440px}
+@media(max-width:900px){body:is([data-page="contact"],[data-page="propertycase"]) header{padding:18px 25px;height:auto;gap:20px;flex-wrap:wrap}body:is([data-page="contact"],[data-page="propertycase"]) .logo{width:170px}body:is([data-page="contact"],[data-page="propertycase"]) nav{margin-left:0;gap:15px;flex-wrap:wrap}body:is([data-page="contact"],[data-page="propertycase"]) .hero{padding:32px 25px;min-height:0}body:is([data-page="contact"],[data-page="propertycase"]) .hero .hero-inner{grid-template-columns:minmax(0,1fr);min-height:0}body:is([data-page="contact"],[data-page="propertycase"]) .hero-copy{padding-right:0;min-width:0}body:is([data-page="contact"],[data-page="propertycase"]) .hero-copy h1{font-size:40px!important;overflow-wrap:anywhere}body:is([data-page="contact"],[data-page="propertycase"]) .hero-art{min-height:0;max-height:none;padding:20px 0;overflow:hidden}body:is([data-page="contact"],[data-page="propertycase"]) .hero-index{position:relative;display:block;right:auto;bottom:auto;margin:10px 0}body:is([data-page="contact"],[data-page="propertycase"]) .light-section{padding:30px 25px}body:is([data-page="contact"],[data-page="propertycase"]) :is(.grid4,.grid3){grid-template-columns:repeat(2,minmax(0,1fr))}body:is([data-page="contact"],[data-page="propertycase"]) .split{grid-template-columns:1fr}body:is([data-page="contact"],[data-page="propertycase"]) .closing{padding:30px 25px;display:block}body:is([data-page="contact"],[data-page="propertycase"]) .closing-actions{margin-top:20px}body:is([data-page="contact"],[data-page="propertycase"]) .section-heading h2{font-size:27px}}
+@media(max-width:480px){body:is([data-page="contact"],[data-page="propertycase"]) header{padding:14px 16px;gap:12px}body:is([data-page="contact"],[data-page="propertycase"]) .logo{width:150px}body:is([data-page="contact"],[data-page="propertycase"]) nav{font-size:11px;gap:9px}body:is([data-page="contact"],[data-page="propertycase"]) .navcontact{font-size:11px;padding:8px 11px}body:is([data-page="contact"],[data-page="propertycase"]) .hero{padding:30px 16px}body:is([data-page="contact"],[data-page="propertycase"]) .hero-copy h1{font-size:32px!important}body:is([data-page="contact"],[data-page="propertycase"]) .hero-copy p{font-size:16px}body:is([data-page="contact"],[data-page="propertycase"]) .light-section{padding:28px 16px}body:is([data-page="contact"],[data-page="propertycase"]) :is(.grid4,.grid3){gap:10px}body:is([data-page="contact"],[data-page="propertycase"]) .card-content{padding:11px!important}body:is([data-page="contact"],[data-page="propertycase"]) .card p{font-size:13px}body:is([data-page="contact"],[data-page="propertycase"]) .closing{padding:28px 16px}}
+.hero-card-title{color:inherit;text-decoration:none}.hero-card-title:hover{text-decoration:underline}
+/* Gentle art-aware motion on exact approved static hero frames. No asset replacement. */
+.hero-art .locked-frame:not(:has(.approved-ribbon-loop)){animation:frame-breathe 6.4s ease-in-out infinite alternate}
+@keyframes frame-breathe{from{translate:0 -2px}to{translate:0 7px}}
+.hero .locked-frame:not(:has(.approved-ribbon-loop))::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 36%,#ffe9d91c 49%,transparent 63%);transform:translateX(-65%);animation:shine-frame 7s ease-in-out infinite}
+@keyframes shine-frame{0%,42%{transform:translateX(-65%);opacity:0}56%{opacity:1}78%,100%{transform:translateX(65%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero .locked-frame::after{display:none!important}}
+
+/* user-initiated source sound; silent-by-design media clearly labeled. */
+.source-sound,.source-silent{position:absolute;z-index:4;bottom:7px;left:7px;max-width:calc(100% - 14px);border-radius:8px;background:#251a24d9;color:#fff1ec;border:1px solid #eec9b7a0;padding:4px 7px;font:600 11px/1.25 'Sukhumvit Set','Thonburi',Arial,sans-serif;white-space:normal;box-shadow:0 4px 12px #180c1970}
+.source-sound{cursor:pointer}.source-sound[aria-pressed=true]{background:#f7e2dc;color:#352333}.source-silent{font-size:9px;pointer-events:none}
+.reel-row .source-sound,.reel-row .source-silent{left:3px;bottom:4px;max-width:calc(100% - 6px);padding:3px 4px;font-size:9px}
+@media(max-width:480px){.source-sound,.source-silent{font-size:9px;padding:3px 4px;left:3px;bottom:4px}}
+.concept-showcase-link{color:inherit;text-decoration:none}.concept-showcase-link:hover{text-decoration:underline}.concept-play{position:absolute;inset:0;z-index:3;cursor:pointer;outline-offset:-5px}
+
+/* Independent glass media layers — same approved dark/pale-pink art direction. */
+.hero-art.independent-hero{animation:none!important;min-width:0;isolation:isolate;overflow:visible;display:flex;align-items:center;justify-content:center}
+.hero-art.independent-hero::before{inset:7% 4%;background:radial-gradient(ellipse,#f1aec34a,transparent 70%);filter:blur(45px)}
+.hero-float-stack{width:100%;height:520px;max-width:720px;position:relative;isolation:isolate}
+.independent-orbit{position:absolute;inset:11% 4%;z-index:0;pointer-events:none;opacity:.55;background:radial-gradient(ellipse at 50% 48%,#f7b3d02b 5%,transparent 58%);border:1px solid #f0b8c52b;border-radius:50%;box-shadow:0 0 34px #e6a2bc24,inset 0 0 30px #f8dfc433;transform:rotate(-15deg)}
+.independent-orbit::before,.independent-orbit::after{content:"";position:absolute;inset:8% -5%;border:1px solid #f8c6d44d;border-radius:50%;box-shadow:0 0 24px #efa4bb33;transform:rotate(26deg)}
+.independent-orbit::after{inset:16% -8%;transform:rotate(-12deg);border-color:#e0b48c33}
+.independent-card{position:absolute;z-index:2;display:flex;flex-direction:column;background:linear-gradient(135deg,#f6d8d62c,#40232b9c 42%,#17101bdc);border:1px solid #f2c1b87d;border-radius:17px;padding:8px;box-shadow:0 15px 36px #1108119d,0 0 14px #deb1b745,inset 0 0 14px #f4c5bf1a;overflow:hidden;min-width:0;animation:floatIndependent 5.4s ease-in-out infinite alternate;will-change:transform;transform-origin:center}
+.float-left{--r:-7deg;--lift:15px;--dx:-3px;animation-delay:-1.7s;animation-duration:5.9s}
+.float-center{--r:0deg;--lift:18px;--dx:2px;z-index:3;animation-delay:-.4s;animation-duration:6.4s}
+.float-right{--r:7deg;--lift:13px;--dx:4px;animation-delay:-3.1s;animation-duration:4.9s}
+@keyframes floatIndependent{0%{transform:translate(0,calc(-1 * var(--lift)/2)) rotate(var(--r))}100%{transform:translate(var(--dx),var(--lift)) rotate(calc(var(--r) + 1.5deg))}}
+.independent-card:focus-within,.independent-card:hover{animation-play-state:paused;z-index:8;border-color:#ffe0c7b0}
+.portrait-stack .float-left{left:1%;top:21%;width:29%;height:59%}
+.portrait-stack .float-center{left:34%;top:9%;width:33%;height:78%}
+.portrait-stack .float-right{right:0;top:15%;width:29%;height:59%}
+.content-stack .float-left{top:12%}.content-stack .float-right{top:23%}
+.floating-video,.floating-image{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:#1c131d;isolation:isolate}
+.floating-video video,.floating-image img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%}
+.floating-image img{object-fit:cover}
+.floating-caption{display:flex;align-items:center;gap:2px;justify-content:center;flex-direction:column;padding:6px 2px 3px;text-align:center;line-height:1.2;color:#f8e5dc;min-height:33px}
+.floating-caption strong{font:600 11px/1.2 Arial,sans-serif;letter-spacing:.055em}
+.floating-caption span{font:500 8px/1.1 Arial,sans-serif;color:#e7bac3;letter-spacing:.04em}
+.independent-card .clipplay{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#ffe5dfd9;color:#422936;border:1px solid #fff3e5;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px #1509167a}
+.independent-card .source-sound,.independent-card .source-silent{font-size:10px;left:4px;bottom:4px;padding:3px 5px;line-height:1.2}
+.landscape-stack .float-left{left:1%;top:52%;width:43%;height:35%;z-index:4}
+.landscape-stack .float-center{left:14%;top:19%;width:76%;height:54%;z-index:2}
+.landscape-stack .float-right{right:0;top:5%;width:39%;height:35%;z-index:4}
+.float-quadrant{container-type:inline-size}.float-quadrant img{width:200%;height:auto;max-width:none;max-height:none;position:absolute;top:0;left:-100%}
+.web-stack .float-center{left:12%;top:20%;width:76%;height:56%}
+.web-stack .float-left{top:59%;left:0;width:39%;height:29%}
+.web-stack .float-right{right:1%;top:7%;width:31%;height:52%}
+.web-stack .tall-website img{object-fit:cover;object-position:top}
+.feature-film-grid{align-items:start}.feature-film-grid .glass-board{min-width:0}
+.feature-film-grid .film-media{width:100%;aspect-ratio:16/9;height:auto;position:relative;display:grid;place-items:center;border-radius:10px;background:#1e161f;overflow:hidden}
+.feature-film-grid .film-media video{width:100%;height:100%;object-fit:contain;display:block}
+.feature-film-grid .film-media .source-sound,.feature-film-grid .film-media .source-silent{top:8px;bottom:auto;left:8px;z-index:5}
+.feature-film-grid .film-media .clipplay{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;background:#ffe5dfdf;color:#422936;border:1px solid #fff;cursor:pointer}
+.feature-film-grid .film-media:has(.clipplay[aria-pressed="true"]) .clipplay{opacity:.12}.feature-film-grid .film-media:hover .clipplay,.feature-film-grid .film-media:focus-within .clipplay{opacity:1}
+@media(max-width:900px){.hero-art.independent-hero{min-height:0;max-height:none;padding:0;overflow:visible}.hero-float-stack{max-width:640px;height:clamp(310px,70vw,510px)}}
+@media(max-width:480px){.hero-float-stack{height:330px}.independent-card{border-radius:11px;padding:4px}.floating-video,.floating-image{border-radius:7px}.floating-caption{min-height:24px;padding:3px 1px}.floating-caption strong{font-size:8px}.floating-caption span{font-size:6px}.independent-card .clipplay{width:29px;height:29px;font-size:12px}.independent-card .source-sound,.independent-card .source-silent{font-size:8px;padding:2px 3px}.landscape-stack .float-center{height:50%}.portrait-stack .float-center{height:73%}.portrait-stack .float-left,.portrait-stack .float-right{height:60%}}
+@media(prefers-reduced-motion:reduce){.independent-card{animation:none!important;transform:rotate(var(--r));will-change:auto}}
+
+/* First-party direct Messenger link; no SDK or tracking script. */
+.messenger-float{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--consent-panel-space,0px));right:20px;width:58px;height:58px;z-index:9990;display:grid;place-items:center;border-radius:50%;color:#fff3ed;background:linear-gradient(140deg,#ad4d79,#82415f 58%,#4e2d4b);border:1px solid #ffdfd8c0;box-shadow:0 8px 27px #41243f6e,0 0 0 4px #f6d7d82b;text-decoration:none;transition:transform .2s ease,bottom .2s ease}
+.messenger-float:hover{transform:translateY(-3px)}.messenger-float:focus-visible{outline:3px solid #f2a623;outline-offset:4px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.line-qr-link{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#653746;text-decoration:none;margin-top:10px;padding:9px;border:1px solid #d8b7bf;background:#fff9f6;border-radius:14px;max-width:100%;box-sizing:border-box}
+.line-qr-link img{display:block;max-width:100%;height:auto;width:130px;image-rendering:pixelated;aspect-ratio:1}
+.line-qr-link span{font-size:12px;font-weight:600;line-height:1.3}
+.line-qr-link:focus-visible{outline:2px solid #a34153;outline-offset:3px}
+@media(max-width:480px){.messenger-float{width:49px;height:49px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--consent-panel-space,0px))}.messenger-float svg{width:25px;height:25px}.line-qr-link img{width:112px}.line-qr-link{padding:5px;gap:5px}.line-qr-link span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.messenger-float{transition:none!important}.messenger-float:hover{transform:none}}
